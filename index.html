@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mening saytim</title>
+<meta name="description" content="Zamonaviy, tez va chiroyli veb-sayt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ====== 1. Ranglar (o'zgartirish oson: faqat shu yerni tahrirlang) ====== */
+  :root {
+    --bg: #f2f5f9;
+    --surface: #ffffff;
+    --ink: #0f1b2d;
+    --muted: #55637a;
+    --line: #d9e0ea;
+    --accent: #2f5bff;
+    --accent-ink: #ffffff;
+    --sun: #ffc93c;
+    --radius: 18px;
+    --head: "Unbounded", "Segoe UI", sans-serif;
+    --body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c1424;
+    --surface: #141f36;
+    --ink: #eaf0fb;
+    --muted: #9aa9c4;
+    --line: #25324f;
+    --accent: #6f8dff;
+    --accent-ink: #0c1424;
+  }
+
+  /* ====== 2. Asosiy uslublar ====== */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    line-height: 1.65;
+    transition: background .3s, color .3s;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--head); line-height: 1.15; margin: 0; letter-spacing: -.02em; }
+  p { margin: 0; max-width: 62ch; }
+
+  /* ====== 3. Navigatsiya ====== */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { font-family: var(--head); font-weight: 700; text-decoration: none; font-size: 1.1rem; }
+  .logo span { color: var(--accent); }
+  nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  nav a { text-decoration: none; font-weight: 500; color: var(--muted); transition: color .2s; }
+  nav a:hover { color: var(--ink); }
+  .tools { display: flex; gap: 10px; align-items: center; }
+  .icon-btn {
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    cursor: pointer; font-size: 1.1rem;
+  }
+  .menu-btn { display: none; }
+
+  /* ====== 4. Hero ====== */
+  .hero { padding: clamp(60px, 10vw, 130px) 0 80px; }
+  .hero h1 { font-size: clamp(2.2rem, 6.5vw, 4.8rem); max-width: 15ch; }
+  .hero h1 .mark {
+    background: linear-gradient(transparent 62%, var(--sun) 62% 92%, transparent 92%);
+  }
+  .hero p { margin-top: 24px; font-size: 1.15rem; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+  .btn {
+    display: inline-block; padding: 14px 26px; border-radius: 999px;
+    font-weight: 700; text-decoration: none; border: 2px solid var(--accent);
+    transition: transform .15s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.ghost { color: var(--accent); }
+  .counter { margin-top: 56px; display: flex; flex-wrap: wrap; gap: 40px; }
+  .counter strong { font-family: var(--head); font-size: 2rem; display: block; }
+  .counter span { color: var(--muted); font-size: .95rem; }
+
+  /* ====== 5. Bo'limlar ====== */
+  section { padding: 80px 0; }
+  .section-head { margin-bottom: 40px; }
+  .section-head h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); }
+  .section-head p { margin-top: 12px; color: var(--muted); }
+
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 28px;
+  }
+  .card .emoji { font-size: 2rem; }
+  .card h3 { font-size: 1.15rem; margin: 14px 0 8px; }
+  .card p { color: var(--muted); }
+
+  .project { padding: 0; overflow: hidden; transition: transform .25s; }
+  .project:hover { transform: translateY(-4px); }
+  .thumb { height: 170px; display: grid; place-items: center; font-family: var(--head); font-size: 1.4rem; color: #fff; }
+  .t1 { background: linear-gradient(135deg, #2f5bff, #7aa2ff); }
+  .t2 { background: linear-gradient(135deg, #ff7a59, #ffc93c); }
+  .t3 { background: linear-gradient(135deg, #12b886, #63e6be); }
+  .project .body { padding: 22px 28px 28px; }
+  .project h3 { margin-top: 0; }
+
+  /* ====== 6. Aloqa ====== */
+  .contact { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: clamp(28px, 5vw, 60px); }
+  form { display: grid; gap: 16px; margin-top: 28px; max-width: 520px; }
+  label { font-weight: 700; font-size: .95rem; display: grid; gap: 6px; }
+  input, textarea {
+    font: inherit; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  #status { min-height: 1.5em; font-weight: 700; color: var(--accent); }
+
+  footer { padding: 40px 0; color: var(--muted); border-top: 1px solid var(--line); text-align: center; }
+
+  /* ====== 7. Mobil ====== */
+  @media (max-width: 760px) {
+    .menu-btn { display: inline-block; }
+    nav { display: none; position: absolute; inset: 68px 0 auto 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 16px 20px; }
+    nav.open { display: block; }
+    nav ul { flex-direction: column; gap: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">mening<span>sayt</span></a>
+    <nav id="menu" aria-label="Asosiy menyu">
+      <ul>
+        <li><a href="#xizmatlar">Xizmatlar</a></li>
+        <li><a href="#loyihalar">Loyihalar</a></li>
+        <li><a href="#aloqa">Aloqa</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="theme" aria-label="Rejimni almashtirish">🌙</button>
+      <button class="icon-btn menu-btn" id="burger" aria-label="Menyuni ochish">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>G'oyangizni <span class="mark">internetga</span> olib chiqamiz.</h1>
+    <p>Tez, chiroyli va telefonda ham mukammal ishlaydigan veb-saytlar yaratamiz. Bu sahifani o'zingizga moslab tahrirlang.</p>
+    <div class="actions">
+      <a class="btn primary" href="#aloqa">Bog'lanish</a>
+      <a class="btn ghost" href="#loyihalar">Ishlarni ko'rish</a>
+    </div>
+    <div class="counter">
+      <div><strong data-count="48">0</strong><span>tugallangan loyiha</span></div>
+      <div><strong data-count="32">0</strong><span>mamnun mijoz</span></div>
+      <div><strong data-count="5">0</strong><span>yillik tajriba</span></div>
+    </div>
+  </div>
+
+  <section id="xizmatlar">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Nima qilamiz</h2>
+        <p>Sayt yaratishning har bir bosqichida yoningizdamiz.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="emoji">🎨</div><h3>Dizayn</h3><p>Brendingizga mos, ko'zni charchatmaydigan zamonaviy interfeys.</p></article>
+        <article class="card"><div class="emoji">⚡</div><h3>Dasturlash</h3><p>Tez yuklanadigan, tozalangan HTML, CSS va JavaScript kod.</p></article>
+        <article class="card"><div class="emoji">📱</div><h3>Mobil moslashuv</h3><p>Telefon, planshet va kompyuterda bir xil qulay ko'rinish.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="loyihalar">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>So'nggi loyihalar</h2>
+        <p>Ba'zi bajargan ishlarimiz.</p>
+      </div>
+      <div class="grid">
+        <article class="card project"><div class="thumb t1">Do'kon</div><div class="body"><h3>Onlayn do'kon</h3><p>Mahsulotlar katalogi va savat tizimi.</p></div></article>
+        <article class="card project"><div class="thumb t2">Portfolio</div><div class="body"><h3>Shaxsiy portfolio</h3><p>Rassom uchun ishlar galereyasi.</p></div></article>
+        <article class="card project"><div class="thumb t3">Blog</div><div class="body"><h3>Blog platformasi</h3><p>Maqolalar va izohlar bilan yangiliklar sayti.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="aloqa">
+    <div class="wrap">
+      <div class="contact">
+        <div class="section-head" style="margin:0">
+          <h2>Loyihangizni muhokama qilaylik</h2>
+          <p>Xabar qoldiring, tez orada javob beramiz.</p>
+        </div>
+        <form id="form">
+          <label>Ismingiz <input type="text" name="name" required></label>
+          <label>Email <input type="email" name="email" required></label>
+          <label>Xabar <textarea name="message" required></textarea></label>
+          <button class="btn primary" type="submit">Xabarni yuborish</button>
+          <div id="status" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Mening saytim. Barcha huquqlar himoyalangan.</div>
+</footer>
+
+<script>
+  // Tungi / kunduzgi rejim (tanlov eslab qolinadi)
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('theme');
+  function setTheme(t) {
+    root.dataset.theme = t;
+    themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+  // Mobil menyu
+  const menu = document.getElementById('menu');
+  document.getElementById('burger').addEventListener('click', () => menu.classList.toggle('open'));
+  menu.addEventListener('click', e => { if (e.target.tagName === 'A') menu.classList.remove('open'); });
+
+  // Raqamlar sanog'i
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = +el.dataset.count;
+    let n = 0;
+    const step = Math.max(1, Math.round(target / 40));
+    const timer = setInterval(() => {
+      n = Math.min(target, n + step);
+      el.textContent = n + (target > 9 ? '+' : '');
+      if (n >= target) clearInterval(timer);
+    }, 30);
+  });
+
+  // Aloqa formasi (hozircha faqat sahifada javob beradi)
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('status').textContent = 'Rahmat! Xabaringiz qabul qilindi.';
+    e.target.reset();
+  });
+
+  // Joriy yil
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
