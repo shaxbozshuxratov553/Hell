@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loyihalar — Mening saytim</title>
+<meta name="description" content="Ba'zi bajargan ishlarimiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">mening<span>sayt</span></a>
+    <nav id="menu" aria-label="Asosiy menyu">
+      <ul>
+        <li><a href="index.html">Bosh sahifa</a></li>
+        <li><a href="xizmatlar.html">Xizmatlar</a></li>
+        <li><a href="loyihalar.html" class="active">Loyihalar</a></li>
+        <li><a href="aloqa.html">Aloqa</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="theme" aria-label="Rejimni almashtirish">🌙</button>
+      <button class="icon-btn menu-btn" id="burger" aria-label="Menyuni ochish">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h1>Loyihalar</h1>
+        <p>Ba'zi bajargan ishlarimiz.</p>
+      </div>
+      <div class="grid">
+        <article class="card project">
+          <div class="thumb t1">Do'kon</div>
+          <div class="body">
+            <h3>Onlayn do'kon</h3>
+            <p>Mahsulotlar katalogi va savat tizimi.</p>
+          </div>
+        </article>
+        <article class="card project">
+          <div class="thumb t2">Portfolio</div>
+          <div class="body">
+            <h3>Shaxsiy portfolio</h3>
+            <p>Rassom uchun ishlar galereyasi.</p>
+          </div>
+        </article>
+        <article class="card project">
+          <div class="thumb t3">Blog</div>
+          <div class="body">
+            <h3>Blog platformasi</h3>
+            <p>Maqolalar va izohlar bilan yangiliklar sayti.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Mening saytim. Barcha huquqlar himoyalangan.</div>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('theme');
+  function setTheme(t) {
+    root.dataset.theme = t;
+    themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+  const menu = document.getElementById('menu');
+  document.getElementById('burger').addEventListener('click', () => menu.classList.toggle('open'));
+  menu.addEventListener('click', e => { if (e.target.tagName === 'A') menu.classList.remove('open'); });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+/* ====== 1. Ranglar (o'zgartirish oson: faqat shu yerni tahrirlang) ====== */
+:root {
+  --bg: #f2f5f9;
+  --surface: #ffffff;
+  --ink: #0f1b2d;
+  --muted: #55637a;
+  --line: #d9e0ea;
+  --accent: #2f5bff;
+  --accent-ink: #ffffff;
+  --sun: #ffc93c;
+  --radius: 18px;
+  --head: "Unbounded", "Segoe UI", sans-serif;
+  --body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --shadow-sm: 0 8px 24px rgba(15, 27, 45, 0.05);
+  --shadow-lg: 0 20px 42px rgba(15, 27, 45, 0.14);
+}
+:root[data-theme="dark"] {
+  --bg: #0c1424;
+  --surface: #141f36;
+  --ink: #eaf0fb;
+  --muted: #9aa9c4;
+  --line: #25324f;
+  --accent: #6f8dff;
+  --accent-ink: #0c1424;
+  --shadow-sm: 0 8px 24px rgba(4, 9, 20, 0.25);
+  --shadow-lg: 0 22px 46px rgba(4, 9, 20, 0.52);
+}
+
+/* ====== Animatsiya kalit kadrlari ====== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes btnPop {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes heroFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ====== 2. Asosiy uslublar ====== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  line-height: 1.65;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+h1, h2, h3 { font-family: var(--head); line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
+p { margin: 0; max-width: 62ch; }
+
+/* ====== 3. Navigatsiya ====== */
+header {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+.nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.logo { font-family: var(--head); font-weight: 700; text-decoration: none; font-size: 1.1rem; transition: transform 0.3s ease; }
+.logo:hover { transform: scale(1.03); }
+.logo span { color: var(--accent); }
+nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+nav a { text-decoration: none; font-weight: 500; color: var(--muted); transition: color 0.3s ease; }
+nav a:hover, nav a.active { color: var(--ink); font-weight: 700; }
+.tools { display: flex; gap: 10px; align-items: center; }
+.icon-btn {
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  cursor: pointer; font-size: 1.1rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+.icon-btn:hover {
+  transform: scale(1.08);
+  box-shadow: var(--shadow-lg);
+}
+.icon-btn:active { transform: scale(0.96); }
+.menu-btn { display: none; }
+
+/* ====== 4. Hero ====== */
+.hero {
+  padding: clamp(60px, 10vw, 130px) 0 80px;
+  background-image: linear-gradient(120deg, var(--bg), color-mix(in srgb, var(--accent) 18%, var(--bg)), var(--bg));
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+  animation: fadeUp 0.6s ease both, heroFlow 8s ease-in-out infinite;
+  transition: background-image 0.3s ease, background-color 0.3s ease;
+}
+.hero h1 { font-size: clamp(2.2rem, 6.5vw, 4.8rem); max-width: 15ch; }
+.hero h1 .mark {
+  background: linear-gradient(transparent 62%, var(--sun) 62% 92%, transparent 92%);
+}
+.hero p { margin-top: 24px; font-size: 1.15rem; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+.btn {
+  display: inline-block; padding: 14px 26px; border-radius: 999px;
+  font-weight: 700; text-decoration: none; border: 2px solid var(--accent);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
+  cursor: pointer;
+}
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-lg);
+}
+.btn:active { transform: scale(0.97); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { color: var(--accent); background: transparent; }
+.counter { margin-top: 56px; display: flex; flex-wrap: wrap; gap: 40px; }
+.counter strong { font-family: var(--head); font-size: 2rem; display: block; }
+.counter span { color: var(--muted); font-size: 0.95rem; }
+
+/* ====== 5. Bo'limlar ====== */
+section {
+  padding: 80px 0;
+  animation: slideInLeft 0.6s ease both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 30%;
+}
+.section-head { margin-bottom: 40px; }
+.section-head h1, .section-head h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); }
+.section-head p { margin-top: 12px; color: var(--muted); }
+
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 28px;
+  box-shadow: var(--shadow-sm);
+  animation: slideInLeft 0.6s ease both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 35%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.12s; }
+.card:nth-child(3) { animation-delay: 0.18s; }
+.card:nth-child(4) { animation-delay: 0.24s; }
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+.card .emoji { font-size: 2rem; }
+.card h3 { font-size: 1.15rem; margin: 14px 0 8px; }
+.card p { color: var(--muted); }
+
+.project { padding: 0; overflow: hidden; }
+.project:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.thumb { height: 170px; display: grid; place-items: center; font-family: var(--head); font-size: 1.4rem; color: #fff; }
+.t1 { background: linear-gradient(135deg, #2f5bff, #7aa2ff); }
+.t2 { background: linear-gradient(135deg, #ff7a59, #ffc93c); }
+.t3 { background: linear-gradient(135deg, #12b886, #63e6be); }
+.project .body { padding: 22px 28px 28px; }
+.project h3 { margin-top: 0; }
+
+/* ====== 6. Aloqa ====== */
+.contact {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: clamp(28px, 5vw, 60px);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+.contact:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+form { display: grid; gap: 16px; margin-top: 28px; max-width: 520px; }
+label { font-weight: 700; font-size: 0.95rem; display: grid; gap: 6px; }
+input, textarea {
+  font: inherit; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+input:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+textarea { min-height: 120px; resize: vertical; }
+#status { min-height: 1.5em; font-weight: 700; color: var(--accent); }
+
+footer { padding: 40px 0; color: var(--muted); border-top: 1px solid var(--line); text-align: center; }
+
+/* ====== 7. Mobil ====== */
+@media (max-width: 760px) {
+  .menu-btn { display: inline-block; }
+  nav { display: none; position: absolute; inset: 68px 0 auto 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 16px 20px; }
+  nav.open { display: block; animation: fadeUp 0.3s ease both; }
+  nav ul { flex-direction: column; gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    animation-timeline: auto !important;
+    transition: none !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hero {
+    background-position: 0% 50%;
+  }
+}
